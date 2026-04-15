@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-outfit), ui-serif, Georgia, serif;
+}
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --primary: #a855f7; /* Purple 500 - more vibrant for contrast */
+  --secondary: #c084fc; /* Purple 400 */
+  --accent-glow: rgba(168, 85, 247, 0.15);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-outfit), sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+}
+
+/* Hide Next.js / Turbopack dev badge */
+nextjs-portal, 
+[data-nextjs-toast-wrapper],
+#nextjs-fixed-buttons {
+  display: none !important;
+}
+
+/* Custom scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+  .noise-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    opacity: 0.05;
+    pointer-events: none;
+    background-image: 
+      radial-gradient(#ffffff 1px, transparent 1px),
+      radial-gradient(#ffffff 1px, transparent 1px);
+    background-position: 0 0, 50px 50px;
+    background-size: 100px 100px;
+    filter: contrast(150%) brightness(150%) blur(1px);
+  }
+
+  .glass-card {
+    background: rgba(15, 15, 15, 0.6);
+    backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+  }
+
+  .premium-gradient {
+    background: linear-gradient(to right, #9333ea, #a855f7, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Mass Effect Style Glitch */
+  .mass-effect-text {
+    position: relative;
+    display: inline-block;
+    letter-spacing: 0.15em;
+    filter: drop-shadow(0 0 10px rgba(147, 51, 234, 0.3));
+    animation: glitch 1.5s infinite;
+  }
+
+  .mass-effect-text::after {
+    content: "";
+    position: absolute;
+    left: -5%;
+    top: 45%;
+    width: 110%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    z-index: 20;
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    animation: line-flicker 2s infinite;
+  }
+
+  @keyframes line-flicker {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+    52% { opacity: 0.1; }
+    54% { opacity: 0.9; }
+  }
+
+  @keyframes glitch {
+    0% {
+      text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.5),
+                   -0.05em -0.025em 0 rgba(0, 255, 0, 0.5),
+                   -0.025em 0.05em 0 rgba(0, 0, 255, 0.5);
+      transform: skewX(-15deg) translate(0);
+    }
+    2% {
+      transform: skewX(-15deg) translate(-2px, 1px);
+    }
+    4% {
+      transform: skewX(-15deg) translate(2px, -1px);
+    }
+    5% {
+      transform: skewX(-15deg) translate(0);
+    }
+    100% {
+      text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.2),
+                   -0.05em -0.025em 0 rgba(0, 255, 0, 0.2),
+                   -0.025em 0.05em 0 rgba(0, 0, 255, 0.2);
+      transform: skewX(-15deg);
+    }
+  }
+
+  .mass-effect-scanline {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(147, 51, 234, 0.2) 50%,
+      transparent
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+  animation: scanline 4s linear infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-area-bottom {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}
